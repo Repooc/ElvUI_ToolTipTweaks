@@ -26,6 +26,30 @@ ZIP filenames and upload labels use `ElvUI_ToolTipTweaks-{project-version}`.
 Version tags accept forms such as `2.3`, `v2.3`, and `2.3-beta.1`.
 Pushing a version tag starts publication; branch pushes create development builds.
 
+## Source fallback maintenance
+
+After successful package publication, a separate job checks out current `main`
+and updates only `X-PreviousVersion` in the addon TOC. It commits the change as
+`chore(internal)` and uses a normal push. It does not alter the published ZIP,
+artifacts, or release notes. The job runs even if a later Discord announcement
+fails, provided packaging succeeded.
+
+Only stable numeric tags, optionally prefixed with `v`, advance the fallback.
+Prereleases leave it unchanged. The updater checks the latest reachable stable
+tag by Git history so delayed older jobs cannot replace a newer release's value.
+Releases not reachable from `main` are skipped. Source-update jobs are serialized.
+
+Repository rules must allow the workflow bot to push this metadata commit to
+`main`. If rules or a concurrent push reject it, the job fails visibly; the
+published package remains unchanged. After resolving the rejection, rerun only
+the source-version job. Do not rerun publication or announcements for this repair.
+
+Run `python .github/scripts/test_update_source_version.py` for isolated tests of
+stable updates, stale jobs, branch reachability, prereleases, and TOC preservation.
+The updater command is
+`python .github/scripts/update_source_version.py --tag TAG`; it edits the local
+TOC when eligible but does not commit or push by itself.
+
 ## Credentials
 
 Uploads use `CF_API_TOKEN` (with `CF_API_KEY` accepted as a fallback) and
