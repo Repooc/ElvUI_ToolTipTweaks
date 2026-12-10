@@ -6,8 +6,18 @@ local AddOnName = ...
 
 local TTT = E:NewModule(AddOnName, 'AceHook-3.0')
 
+local function GetVersion()
+	local version = C_AddOns.GetAddOnMetadata(AddOnName, 'Version') or ''
+	if version == '' or version:find('project%-version') then
+		local previousVersion = C_AddOns.GetAddOnMetadata(AddOnName, 'X-PreviousVersion') or '0.0.0'
+		return previousVersion..'-git'
+	end
+
+	return (version:gsub('^v(%d)', '%1'))
+end
+
 TTT.Title = C_AddOns.GetAddOnMetadata(AddOnName, 'Title')
-TTT.Version = C_AddOns.GetAddOnMetadata(AddOnName, 'Version')
+TTT.Version = GetVersion()
 TTT.Options = {}
 
 local function GetOptions()
@@ -24,7 +34,7 @@ local function ResetMovers(_, arg)
 end
 
 local function Initialize()
-	EP:RegisterPlugin(AddOnName, GetOptions)
+	EP:RegisterPlugin(AddOnName, GetOptions, nil, TTT.Version)
 	if not TT.Initialized then return end
 
 	TTT:SecureHook(TT, 'GameTooltip_SetDefaultAnchor', TTT.GameTooltip_SetDefaultAnchor)
