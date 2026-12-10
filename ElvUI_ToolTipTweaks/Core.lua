@@ -20,7 +20,7 @@ function TTT:GameTooltip_SetDefaultAnchor(tt, parent)
 	local statusBar = (tt == _G.GameTooltip and _G.GameTooltipStatusBar) or tt.StatusBar
 	local position = TT.db.healthBar.statusPosition
 	if statusBar and db.healthBar.enable then
-		local spacing = (E.Spacing * 3) + (db.healthBar.spacing or 0)
+		local spacing = math.max(0, (E.Spacing * 3) + (db.healthBar.spacing or 0))
 
 		-- ElvUI resets these points on every default-anchor call.
 		if position == 'BOTTOM' then

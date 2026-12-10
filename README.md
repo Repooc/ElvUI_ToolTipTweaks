@@ -6,7 +6,7 @@
 
 [![Patreon](https://img.shields.io/badge/Patreon-F96854?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/repoocreforged) [![ko-fi](https://img.shields.io/badge/_-KO--FI-red?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/repoocreforged)
 
-**ElvUI ToolTip Tweaks** adds separate tooltip offsets for ElvUI's tooltip mover, bag frame, and right chat panel, plus extra spacing around the tooltip health bar.
+**ElvUI ToolTip Tweaks** adds separate tooltip offsets for ElvUI's tooltip mover, bag frame, and right chat panel, plus adjustable spacing around the tooltip health bar.
 
 ElvUI already provides tooltip offsets and bag anchoring. ToolTip Tweaks gives you more control over each location: use ElvUI's configured offsets for one anchor, custom offsets for another, or skip the bag frame or right chat panel entirely.
 
@@ -15,7 +15,7 @@ ElvUI already provides tooltip offsets and bag anchoring. ToolTip Tweaks gives y
 - **Separate location offsets:** Set custom X and Y offsets for the tooltip mover, bags, and right chat panel.
 - **Use ElvUI offsets per location:** Keep ElvUI's configured offsets wherever you prefer. Turn off **Use ElvUI Offsets** to enter custom values for that location.
 - **Choose which anchors to skip:** Ignore the bag frame or right chat panel while keeping ElvUI's anchor priority and direction.
-- **Health bar spacing:** Add extra space between the tooltip and its health bar when the bar is positioned above or below the tooltip.
+- **Health bar spacing:** Reduce or increase the gap between the tooltip and its health bar when the bar is positioned above or below the tooltip.
 - **Optional customization:** Tooltip placement and health bar spacing can be enabled independently.
 
 ### Configuration
@@ -26,7 +26,7 @@ Under **Tooltip Placement**, enable customization and choose offsets for **Toolt
 
 Placement follows ElvUI's **Anchor to Bags** setting. Disabling that setting skips both the bag and right chat panel anchors. Moving the tooltip mover skips the right chat panel, while bags can still take priority. Cursor anchoring continues to use ElvUI's cursor settings.
 
-Under **Health**, enable customization and adjust **Spacing**. This value is added to ElvUI's health bar spacing. The spacing control is inactive when ElvUI's tooltip health bar is disabled.
+Under **Health**, enable customization and adjust **Spacing**. Negative values reduce ElvUI's health bar gap, zero keeps ElvUI spacing, and positive values increase it. The gap cannot go below zero. The spacing control is inactive when ElvUI's tooltip health bar is disabled.
 
 ### Requirements
 

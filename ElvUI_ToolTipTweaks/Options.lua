@@ -71,7 +71,7 @@ local function optionsTable()
 	ToolTipTweaks.args.healthBar = Health
 	Health.args.enable = ACH:Toggle(L["Enable"], nil, 1)
 	Health.args.spacer = ACH:Spacer(2, 'full')
-	Health.args.spacing = ACH:Range(L["Spacing"], L["Extra space between the tooltip and its health bar, added to ElvUI spacing. Applies when the health bar position is Top or Bottom."], 5, { min = 0, max = 10, step = 1 }, nil, nil, nil, function() return not TT.Initialized or not E.db.tooltiptweaks.healthBar.enable or TT.db.healthBar.statusPosition == 'DISABLED' end)
+	Health.args.spacing = ACH:Range(L["Spacing"], L["Adjust ElvUI's gap between the tooltip and its health bar. Negative values reduce the gap; zero keeps ElvUI spacing; positive values increase it. The gap cannot go below zero. Applies when the health bar position is Top or Bottom."], 5, { min = -(E.Spacing * 3), max = 10, step = 1 }, nil, nil, nil, function() return not TT.Initialized or not E.db.tooltiptweaks.healthBar.enable or TT.db.healthBar.statusPosition == 'DISABLED' end)
 
 	--* Help Tab
 	local Help = ACH:Group(L["Help"], nil, 99, nil, nil, nil, false)
