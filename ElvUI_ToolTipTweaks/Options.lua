@@ -29,6 +29,7 @@ local function optionsTable()
 
 	ToolTipTweaks.args.version = ACH:Header(title..' — |cff99ff33'..TTT.Version..'|r', 0)
 	ToolTipTweaks.args.tooltipDisabled = ACH:Description(L["Enable ElvUI's tooltip module and reload your UI to use these settings. Help and download links remain available."], 1, 'medium', nil, nil, nil, nil, 'full', function() return TT.Initialized end)
+	ToolTipTweaks.args.tooltipSettings = ACH:Execute(L["Open ElvUI Tooltip Settings"], L["Open ElvUI's tooltip settings to configure cursor anchoring, bag anchoring, and the health bar."], 2, function() E.Libs.AceConfigDialog:SelectGroup('ElvUI', 'tooltip') end, nil, nil, 240)
 
 	--* Tooltip Location Offsets Section
 	local TTPlacement = ACH:Group(L["Tooltip Placement"], nil, 1, nil, function(info) return E.db.tooltiptweaks[info[#info-1]][info[#info]] end, function(info, value) E.db.tooltiptweaks[info[#info-1]][info[#info]] = value E.Libs.AceConfigRegistry:NotifyChange('ElvUI') end, function() return not TT.Initialized end)

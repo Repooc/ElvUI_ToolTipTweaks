@@ -22,6 +22,8 @@ ElvUI already provides tooltip offsets and bag anchoring. ToolTip Tweaks gives y
 
 Open ElvUI options with `/ec`, then go to **Repooc Reforged Plugins > ToolTip Tweaks**.
 
+Use **Open ElvUI Tooltip Settings** to access ElvUI's cursor anchoring, bag anchoring, and health bar settings directly.
+
 Under **Tooltip Placement**, enable customization and choose offsets for **Tooltip Mover**, **Bags**, and **Right Chat Panel**. Custom offsets replace ElvUI's X and Y offsets for that location; they are not added to them.
 
 Placement follows ElvUI's **Anchor to Bags** setting. Disabling that setting skips both the bag and right chat panel anchors. Moving the tooltip mover skips the right chat panel, while bags can still take priority. Cursor anchoring continues to use ElvUI's cursor settings.
