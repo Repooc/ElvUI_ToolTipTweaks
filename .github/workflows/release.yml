@@ -3,16 +3,23 @@ name: Release
 on:
   push:
     tags:
-      - '*'
-    paths-ignore:
-      - '.github/**'
+      - '[0-9]*'
+      - 'v[0-9]*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   release:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     env:
-      CF_API_KEY: ${{ secrets.CF_API_KEY }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN || secrets.CF_API_KEY }}
       CF_URL: https://www.curseforge.com/wow/addons/tooltip-tweaks-elvui-plugin/
+      GH_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
       WAGO_URL: https://addons.wago.io/addons/tooltip-tweaks-elvui-plugin
       DISCORD_NEWS_CHANNEL_ID: "1164433316976537620"
@@ -24,11 +31,28 @@ jobs:
       - name: Clone Project
         uses: actions/checkout@v4
         with:
-          fetch-depth: 100
+          fetch-depth: 0
       - name: Setup Environment
         run: echo "RELEASE_VERSION=${GITHUB_REF#refs/*/}" >> $GITHUB_ENV
-      - name: Release Job
+      - name: Check changelog generator
+        run: python3 .github/scripts/test_changelog.py
+      - name: Generate release notes
+        run: |
+          mkdir -p .release
+          python3 .github/scripts/changelog.py --output .release/CHANGELOG.md
+      - name: Package and publish
         uses: BigWigsMods/packager@master
+        with:
+          args: -n "{package-name}-{project-version}:{package-name}-{project-version}"
+      - name: Save packages and changelog
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ github.sha }}
+          path: |
+            .release/*.zip
+            .release/CHANGELOG.md
+          include-hidden-files: true
+          if-no-files-found: error
       - name: Run Netlify Deploy
         if: success()
         run: |
