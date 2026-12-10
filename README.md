@@ -1,6 +1,6 @@
 [![Discord](https://img.shields.io/discord/1162274244487561216?style=for-the-badge&logo=discord&label=Discord)](https://repoocreforged.dev/discord) [![GitHub Repo stars](https://img.shields.io/github/stars/repooc/ElvUI_ToolTipTweaks?style=for-the-badge&logo=github)](https://github.com/Repooc/ElvUI_ToolTipTweaks)
 
-# **ToolTip Tweaks *(ElvUI Plugin)***
+# ToolTip Tweaks *(ElvUI Plugin)*
 [![CurseForge Game Versions](https://img.shields.io/curseforge/game-versions/1019254?style=for-the-badge&logo=curseforge)](https://curseforge.com/wow/addons/tooltip-tweaks-elvui-plugin) [![Version (CF)](https://img.shields.io/curseforge/v/1019254?style=for-the-badge&logo=curseforge)](https://curseforge.com/wow/addons/tooltip-tweaks-elvui-plugin) [![GitHub tag (with filter)](https://img.shields.io/github/v/tag/Repooc/ElvUI_ToolTipTweaks?logo=github&label=Version&style=for-the-badge)](https://github.com/Repooc/ElvUI_ToolTipTweaks/tags)
 
 
