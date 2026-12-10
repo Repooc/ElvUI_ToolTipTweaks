@@ -23,13 +23,15 @@ local function optionsTable()
 	if not rrp then print("Error Loading Repooc Reforged Plugin Library") return end
 
 	--* Plugin Section
-	local ToolTipTweaks = ACH:Group(gsub(TTT.Title, "^.-|r%s", ""), nil, 6, 'tab', nil, nil, function() return not TT.Initialized end)
+	local title = gsub(TTT.Title, "^.-|r%s", "")
+	local ToolTipTweaks = ACH:Group(title, nil, 6, 'tab')
 	rrp.args.ttt = ToolTipTweaks
 
-	ToolTipTweaks.args.version = ACH:Header(format('|cff99ff33%s|r', TTT.Version), 1)
+	ToolTipTweaks.args.version = ACH:Header(title..' — |cff99ff33'..TTT.Version..'|r', 0)
+	ToolTipTweaks.args.tooltipDisabled = ACH:Description(L["Enable ElvUI's tooltip module and reload your UI to use these settings. Help and download links remain available."], 1, 'medium', nil, nil, nil, nil, 'full', function() return TT.Initialized end)
 
 	--* Tooltip Location Offsets Section
-	local TTPlacement = ACH:Group(L["Tooltip Placement"], nil, 1, nil, function(info) return E.db.tooltiptweaks[info[#info-1]][info[#info]] end, function(info, value) E.db.tooltiptweaks[info[#info-1]][info[#info]] = value E.Libs.AceConfigRegistry:NotifyChange('ElvUI') end)
+	local TTPlacement = ACH:Group(L["Tooltip Placement"], nil, 1, nil, function(info) return E.db.tooltiptweaks[info[#info-1]][info[#info]] end, function(info, value) E.db.tooltiptweaks[info[#info-1]][info[#info]] = value E.Libs.AceConfigRegistry:NotifyChange('ElvUI') end, function() return not TT.Initialized end)
 	ToolTipTweaks.args.ttPlacement = TTPlacement
 
 	TTPlacement.args.enable = ACH:Toggle(L["Enable"], L["Customize tooltip offsets for the mover, bags, and right chat panel. Cursor anchoring continues to use ElvUI settings."], 1)
@@ -65,11 +67,11 @@ local function optionsTable()
 	RightChatPanel.args.yOffset = ACH:Range(L["Y Offset"], nil, 12, { min = -250, max = 250, step = 1 }, nil, nil, nil, function() return ChatOffsetsDisabled() or E.db.tooltiptweaks.ttPlacement.rightchatpanel.useDefault end)
 
 	--* Health Section
-	local Health = ACH:Group(L["Health"], nil, 2, nil, function(info) return E.db.tooltiptweaks[info[#info-1]][info[#info]] end, function(info, value) E.db.tooltiptweaks[info[#info-1]][info[#info]] = value end, function(info) if info[#info] == 'healthBar' then return false elseif info[#info] ~= 'enable' then return not E.db.tooltiptweaks.healthBar.enable end end)
+	local Health = ACH:Group(L["Health"], nil, 2, nil, function(info) return E.db.tooltiptweaks[info[#info-1]][info[#info]] end, function(info, value) E.db.tooltiptweaks[info[#info-1]][info[#info]] = value end, function(info) if not TT.Initialized then return true elseif info[#info] == 'healthBar' then return false elseif info[#info] ~= 'enable' then return not E.db.tooltiptweaks.healthBar.enable end end)
 	ToolTipTweaks.args.healthBar = Health
 	Health.args.enable = ACH:Toggle(L["Enable"], nil, 1)
 	Health.args.spacer = ACH:Spacer(2, 'full')
-	Health.args.spacing = ACH:Range(L["Spacing"], L["Extra space between the tooltip and its health bar, added to ElvUI spacing. Applies when the health bar position is Top or Bottom."], 5, { min = 0, max = 10, step = 1 }, nil, nil, nil, function() return not E.db.tooltiptweaks.healthBar.enable or TT.db.healthBar.statusPosition == 'DISABLED' end)
+	Health.args.spacing = ACH:Range(L["Spacing"], L["Extra space between the tooltip and its health bar, added to ElvUI spacing. Applies when the health bar position is Top or Bottom."], 5, { min = 0, max = 10, step = 1 }, nil, nil, nil, function() return not TT.Initialized or not E.db.tooltiptweaks.healthBar.enable or TT.db.healthBar.statusPosition == 'DISABLED' end)
 
 	--* Help Tab
 	local Help = ACH:Group(L["Help"], nil, 99, nil, nil, nil, false)
@@ -87,6 +89,5 @@ local function optionsTable()
 	Help.args.download = Download
 	Download.inline = true
 	Download.args.development = ACH:Execute(L["Development Version"], L["Link to the latest development version."], 1, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, 'https://github.com/Repooc/ElvUI_ToolTipTweaks/archive/refs/heads/main.zip') end, nil, nil, 140)
-	-- Download.args.changelog = ACH:Execute(L["Changelog"], nil, 3, function() if ABB_Changelog and ABB_Changelog:IsShown() then ABB:Print('ActionBar Masks changelog is already being displayed.') else ABBCL:ToggleChangeLog() end end, nil, nil, 140)
 end
 tinsert(TTT.Options, optionsTable)
