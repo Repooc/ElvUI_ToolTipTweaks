@@ -39,3 +39,37 @@ Run `python .github/scripts/test_changelog.py` for isolated Git-history tests.
 To preview development notes, create `.release`, then run
 `python .github/scripts/changelog.py --output .release/CHANGELOG.md`.
 These commands do not package, upload, or send Discord messages.
+
+## Discord announcements
+
+Development notifications use the `DISCORD_COMMITS_WEBHOOK` secret and are skipped
+when it is absent. They include all pushed commit details, including internal
+commits, and the Repooc Reforged banner after a successful build.
+
+Release announcements use `ANNOUNCER_BOT_TOKEN` and news channel
+`1164433316976537620`. The bot needs permission to view the channel, send messages,
+embed links, and publish its messages there. The sender posts release notes,
+addon-page links, the community banner, and ToolTip Tweaks support:
+https://discord.com/channels/1162274244487561216/1266225294315094036.
+Missing bot credentials skip the announcement.
+
+Set repository variable `DISCORD_RELEASE_FORMAT` to `embed` (default) or `v2`.
+Both formats carry the same release details and crosspost the sent message.
+Changing the variable affects future posts. Components V2 still needs a live
+end-to-end publishing test; there is no automatic resend in another format.
+Long notes are shortened with a link to the full GitHub release.
+
+If posting succeeds but crossposting fails, the sender reports the existing
+message ID. Publish that message manually or use
+`python .github/scripts/announce_release.py --message-id MESSAGE_ID` with the same
+bot/channel environment variables. This retries publication without posting a
+duplicate. Rerunning the entire release job can post again.
+
+The optional `DEPLOY_REPOOC_ORG` secret refreshes the community website. A missing
+hook skips the refresh; a failed refresh is reported without blocking Discord.
+
+Run `python .github/scripts/test_announce_release.py` for payload and mocked
+send/publish checks. For a local payload preview, set `GITHUB_REF_NAME` and
+`GITHUB_REPOSITORY`, then run
+`python .github/scripts/announce_release.py --dry-run --format embed --changelog .release/CHANGELOG.md`
+(or use `--format v2`). Dry runs do not send requests or require a bot token.
