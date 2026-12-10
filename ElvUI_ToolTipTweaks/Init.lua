@@ -1,4 +1,4 @@
-local E = unpack(ElvUI)
+local E, L = unpack(ElvUI)
 local EP = E.Libs.EP
 local TT = E.Tooltip
 
@@ -18,7 +18,7 @@ end
 local function ResetMovers(_, arg)
 	local all = not arg or arg == ''
 
-	if arg == 'Tooltip' or all then
+	if all or arg == 'TooltipMover' or arg == L["Tooltip"] then
 		E.Libs.AceConfigRegistry:NotifyChange('ElvUI')
 	end
 end
@@ -29,6 +29,6 @@ local function Initialize()
 
 	TTT:SecureHook(TT, 'GameTooltip_SetDefaultAnchor', TTT.GameTooltip_SetDefaultAnchor)
 	TTT:SecureHook(E, 'ResetMovers', ResetMovers)
-	TooltipMover:HookScript('OnDragStop', function() ResetMovers(nil, 'Tooltip') end)
+	TooltipMover:HookScript('OnDragStop', function() ResetMovers(nil, 'TooltipMover') end)
 end
 EP:HookInitialize(TTT, Initialize)
