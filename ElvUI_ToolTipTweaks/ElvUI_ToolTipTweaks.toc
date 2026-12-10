@@ -1,10 +1,10 @@
-## Interface: 120005, 50503, 38001, 20505, 11508
+## Interface: 11509, 16001, 20506, 38002, 50504, 120107, 120200
 ## Title: |cff1784d1ElvUI|r |cff00FF98ToolTip|r |cffA330C9Tweaks|r
 ## Author: Repooc
 ## Version: 2.2
 ## Notes: Tweak ElvUI Tooltips
 ## RequiredDeps: ElvUI
-## IconTexture: Interface\AddOns\ElvUI\Core\Media\Textures\LogoAddon
+## IconTexture: Interface\AddOns\ElvUI\Game\Shared\Media\Textures\LogoAddon
 ## X-Curse-Project-ID: 1019254
 ## X-Wago-ID: x61z4pK1
 
