@@ -1,7 +1,6 @@
 local E, L, _, P = unpack(ElvUI)
 local AddOnName = ...
 local TTT = E:GetModule(AddOnName)
-LibStub('RepoocReforged-1.0'):LoadMainCategory()
 local TT = E.Tooltip
 local ACH = E.Libs.ACH
 
@@ -22,10 +21,49 @@ local function ResetSettings()
 	E.Libs.AceConfigRegistry:NotifyChange('ElvUI')
 end
 
+local function GetMainCategory()
+	local rrp = E.Options.args.rrp
+	if not rrp then
+		rrp = ACH:Group('|cff00FF98Repooc Reforged|r |cffA330C9Plugins|r', nil, 6)
+		E.Options.args.rrp = rrp
+	end
+
+	-- Share the legacy library's category without replacing other plugins or Help.
+	if not rrp.args.help then
+		local help = ACH:Group(L["Help"], nil, 99)
+		rrp.args.help = help
+		help.args.support = ACH:Group(L["Support"], nil, 1)
+		help.args.support.inline = true
+		local links = {
+			{ 'curse', L["AddOns on Curseforge"], 'https://legacy.curseforge.com/members/repooc/projects' },
+			{ 'wago', L["AddOns on Wago"], 'https://addons.wago.io/user/Repooc' },
+			{ 'discord', L["Discord"], 'https://repoocreforged.dev/discord' }
+		}
+		for index, link in ipairs(links) do
+			local url = link[3]
+			help.args.support.args[link[1]] = ACH:Execute(link[2], nil, index, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, url) end, nil, nil, 140)
+		end
+
+		local supporters = {
+			'|cFF08E8DEBotanica|r',
+			E:TextGradient('Eltreum', 0.50, 0.70, 1, 0.67, 0.95, 1),
+			'Jiberish',
+			E:TextGradient('Simpy but my name needs to be longer.', 0.18, 1.00, 0.49, 0.32, 0.85, 1.00, 0.55, 0.38, 0.85, 1.00, 0.55, 0.71, 1.00, 0.68, 0.32),
+			'|cFFb8bb26Thurin|r',
+			'Tsxy'
+		}
+		table.sort(supporters, function(a, b) return E:StripString(a) < E:StripString(b) end)
+		help.args.supporters = ACH:Group(L["Supporters"], nil, 8)
+		help.args.supporters.inline = true
+		help.args.supporters.args.string = ACH:Description('|cff00FF98Repooc Reforged|r |cffA330C9Community|r|n'..table.concat(supporters, '|n'), 1, 'medium')
+	end
+
+	return rrp
+end
+
 local function optionsTable()
 	--* Repooc Reforged Plugin section
-	local rrp = E.Options.args.rrp
-	if not rrp then print("Error Loading Repooc Reforged Plugin Library") return end
+	local rrp = GetMainCategory()
 
 	--* Plugin Section
 	local title = gsub(TTT.Title, "^.-|r%s", "")

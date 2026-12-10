@@ -10,7 +10,6 @@
 ## X-Wago-ID: x61z4pK1
 
 Profile.lua
-Libs\Load_Libs.xml
 Init.lua
 Core.lua
 Options.lua
