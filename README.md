@@ -4,21 +4,34 @@
 [![CurseForge Game Versions](https://img.shields.io/curseforge/game-versions/1019254?style=for-the-badge&logo=curseforge)](https://curseforge.com/wow/addons/tooltip-tweaks-elvui-plugin) [![Version (CF)](https://img.shields.io/curseforge/v/1019254?style=for-the-badge&logo=curseforge)](https://curseforge.com/wow/addons/tooltip-tweaks-elvui-plugin) [![GitHub tag (with filter)](https://img.shields.io/github/v/tag/Repooc/ElvUI_ToolTipTweaks?logo=github&label=Version&style=for-the-badge)](https://github.com/Repooc/ElvUI_ToolTipTweaks/tags)
 
 
-[![Patreon](https://img.shields.io/badge/Patreon-F96854?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/repoocreforged) [![ko-fi](https://img.shields.io/badge/_-KO--FI-red?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/repoocreforged) 
+[![Patreon](https://img.shields.io/badge/Patreon-F96854?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/repoocreforged) [![ko-fi](https://img.shields.io/badge/_-KO--FI-red?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/repoocreforged)
 
+**ElvUI ToolTip Tweaks** adds separate tooltip offsets for ElvUI's tooltip mover, bag frame, and right chat panel, plus extra spacing around the tooltip health bar.
 
-Do you want to be able to make slight adjustments for the tooltip while using ElvUI, like that gap of 18 pixels from the ToolTip Mover?
+ElvUI already provides tooltip offsets and bag anchoring. ToolTip Tweaks gives you more control over each location: use ElvUI's configured offsets for one anchor, custom offsets for another, or skip the bag frame or right chat panel entirely.
 
-**ElvUI ToolTip Tweaks** is the solution! This ElvUI plugin allows you to adjust the tooltip's padding to be closer together or even more further apart! You have the ability to decide if you want to account for the default padding values ElvUI uses in addition to the values you set in the plugin or just the raw value from the plugin itself, it's all up to you! Take that control of your tooltips now and download ElvUI ToolTip Tweaks!
+### Features
 
-### Features:
-- **Simplified Options:** The main options are all located in its own section under the Repooc Reforged Plugins section then under ToolTip Tweaks section.
+- **Separate location offsets:** Set custom X and Y offsets for the tooltip mover, bags, and right chat panel.
+- **Use ElvUI offsets per location:** Keep ElvUI's configured offsets wherever you prefer. Turn off **Use ElvUI Offsets** to enter custom values for that location.
+- **Choose which anchors to skip:** Ignore the bag frame or right chat panel while keeping ElvUI's anchor priority and direction.
+- **Health bar spacing:** Add extra space between the tooltip and its health bar when the bar is positioned above or below the tooltip.
+- **Optional customization:** Tooltip placement and health bar spacing can be enabled independently.
 
-### Future Updates:
-I strive to keep ElvUI ToolTip Tweaks up to everyone's needs. While I welcome and value your feedback, please understand that not all suggestions may be implemented. I'll carefully consider each idea for additional customization options and features, ensuring that any future updates align with the essence of this plugin which is aimed at making small adjustments that ElvUI sets currently, to be optional and have a little bit more control.
+### Configuration
 
-Your input is crucial in shaping the journey of this addon. Thank you for being part of the community driving its growth!
+Open ElvUI options with `/ec`, then go to **Repooc Reforged Plugins > ToolTip Tweaks**.
 
-*Note: Ensure you have ElvUI installed for functionality.*
+Under **Tooltip Placement**, enable customization and choose offsets for **Tooltip Mover**, **Bags**, and **Right Chat Panel**. Custom offsets replace ElvUI's X and Y offsets for that location; they are not added to them.
 
-Download now and get what you deserve!
+Placement follows ElvUI's **Anchor to Bags** setting. Disabling that setting skips both the bag and right chat panel anchors. Moving the tooltip mover skips the right chat panel, while bags can still take priority. Cursor anchoring continues to use ElvUI's cursor settings.
+
+Under **Health**, enable customization and adjust **Spacing**. This value is added to ElvUI's health bar spacing. The spacing control is inactive when ElvUI's tooltip health bar is disabled.
+
+### Requirements
+
+ElvUI must be installed and its tooltip module enabled to use these customizations.
+
+### Feedback and Support
+
+Found an issue or have a suggestion? Visit the [issue tracker](https://github.com/Repooc/ElvUI_ToolTipTweaks/issues) or join the [Repooc Reforged Discord](https://repoocreforged.dev/discord).
