@@ -7,7 +7,6 @@ local TT = E.Tooltip
 
 local InCombatLockdown = InCombatLockdown
 
-TTT.firstRunHealth = true
 function TTT:GameTooltip_SetDefaultAnchor(tt, parent)
 	if not E.private.tooltip.enable or not TT.db.visibility or tt:IsForbidden() or not tt.GetAnchorType or tt:GetAnchorType() ~= 'ANCHOR_NONE' then
 		return
@@ -18,32 +17,21 @@ function TTT:GameTooltip_SetDefaultAnchor(tt, parent)
 	local db = E.db.tooltiptweaks
 	if not db then return end
 
-	local statusBar = tt.StatusBar
+	local statusBar = (tt == _G.GameTooltip and _G.GameTooltipStatusBar) or tt.StatusBar
 	local position = TT.db.healthBar.statusPosition
 	if statusBar and db.healthBar.enable then
 		local spacing = (E.Spacing * 3) + (db.healthBar.spacing or 0)
 
-		if position == 'BOTTOM' and (TTT.firstRunHealth or statusBar.TTT_anchoredToTop) then
+		-- ElvUI resets these points on every default-anchor call.
+		if position == 'BOTTOM' then
 			statusBar:ClearAllPoints()
 			statusBar:Point('TOPLEFT', tt, 'BOTTOMLEFT', E.Border, -spacing)
 			statusBar:Point('TOPRIGHT', tt, 'BOTTOMRIGHT', -E.Border, -spacing)
-			statusBar.TTT_anchoredToTop = nil
-		elseif position == 'TOP' and (TTT.firstRunHealth or not statusBar.TTT_anchoredToTop) then
+		elseif position == 'TOP' then
 			statusBar:ClearAllPoints()
 			statusBar:Point('BOTTOMLEFT', tt, 'TOPLEFT', E.Border, spacing)
 			statusBar:Point('BOTTOMRIGHT', tt, 'TOPRIGHT', -E.Border, spacing)
-			statusBar.TTT_anchoredToTop = true
 		end
-
-		TTT.firstRunHealth = false
-	elseif statusBar and TTT.firstRunHealth and not db.healthBar.enable then
-		if position == 'BOTTOM' then
-			statusBar.anchoredToTop = true
-		elseif position == 'TOP' then
-			statusBar.anchoredToTop = nil
-		end
-
-		TTT.firstRunHealth = false
 	end
 
 	if not db.ttPlacement.enable then return end

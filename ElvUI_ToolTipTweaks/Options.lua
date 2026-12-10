@@ -53,7 +53,7 @@ local function optionsTable()
 	RightChatPanel.args.yOffset = ACH:Range(L["Y Offset"], nil, 12, { min = -250, max = 250, step = 1 }, nil, nil, nil, function() return not TT.Initialized or not E.db.tooltiptweaks.ttPlacement.enable or E.db.tooltiptweaks.ttPlacement.ignoreRightChatPanel or E.db.tooltiptweaks.ttPlacement.rightchatpanel.useDefault end)
 
 	--* Health Section
-	local Health = ACH:Group(L["Health"], nil, 2, nil, function(info) return E.db.tooltiptweaks[info[#info-1]][info[#info]] end, function(info, value) E.db.tooltiptweaks[info[#info-1]][info[#info]] = value TTT.firstRunHealth = true end, function(info) if info[#info] == 'healthBar' then return false elseif info[#info] ~= 'enable' then return not E.db.tooltiptweaks.healthBar.enable end end)
+	local Health = ACH:Group(L["Health"], nil, 2, nil, function(info) return E.db.tooltiptweaks[info[#info-1]][info[#info]] end, function(info, value) E.db.tooltiptweaks[info[#info-1]][info[#info]] = value end, function(info) if info[#info] == 'healthBar' then return false elseif info[#info] ~= 'enable' then return not E.db.tooltiptweaks.healthBar.enable end end)
 	ToolTipTweaks.args.healthBar = Health
 	Health.args.enable = ACH:Toggle(L["Enable"], nil, 1)
 	Health.args.spacer = ACH:Spacer(2, 'full')
