@@ -66,4 +66,4 @@ jobs:
             {"name":"Branch","value":"{{ github.context.payload.ref }}","inline":true},
             {"name":"Commit","value":"[View commit]({{ commit.url }})","inline":true},
             {"name":"Changes","value":"[Compare commits]({{ github.context.payload.compare }})","inline":true}],
-            "footer":{"text":"Repooc Reforged â€¢ Development build packaged"}}
+            "footer":{"text":"Repooc Reforged • Development build packaged"}}
