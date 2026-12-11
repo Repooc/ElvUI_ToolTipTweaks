@@ -39,3 +39,11 @@ ElvUI must be installed and its tooltip module enabled to use these customizatio
 ### Feedback and Support
 
 Found an issue or have a suggestion? Visit the [issue tracker](https://github.com/Repooc/ElvUI_ToolTipTweaks/issues) or join the [Repooc Reforged Discord](https://repoocreforged.dev/discord).
+
+### Translations
+
+Translation files are in `ElvUI_ToolTipTweaks/Locales`. Every language file lists all plugin-specific strings. ElvUI's shared labels use its existing translations. English (`enUS`) also covers `enGB`.
+
+To translate, open your language's Lua file and replace `true` with quoted text, for example `L["Tooltip Placement"] = "Your translation"`. Keep the English keys unchanged. Entries left as `true` display English until translated. Keep Lua strings valid by escaping any double quotes inside translations as `\"`.
+
+When adding or changing a plugin string, update the matching key in every locale file.

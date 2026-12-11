@@ -24,7 +24,7 @@ end
 local function GetMainCategory()
 	local rrp = E.Options.args.rrp
 	if not rrp then
-		rrp = ACH:Group('|cff00FF98Repooc Reforged|r |cffA330C9Plugins|r', nil, 6)
+		rrp = ACH:Group('|cff00FF98Repooc Reforged|r |cffA330C9'..L["Plugins"]..'|r', nil, 6)
 		E.Options.args.rrp = rrp
 	end
 
@@ -35,8 +35,8 @@ local function GetMainCategory()
 		help.args.support = ACH:Group(L["Support"], nil, 1)
 		help.args.support.inline = true
 		local links = {
-			{ 'curse', L["AddOns on Curseforge"], 'https://legacy.curseforge.com/members/repooc/projects' },
-			{ 'wago', L["AddOns on Wago"], 'https://addons.wago.io/user/Repooc' },
+			{ 'curse', L["Addons on CurseForge"], 'https://legacy.curseforge.com/members/repooc/projects' },
+			{ 'wago', L["Addons on Wago"], 'https://addons.wago.io/user/Repooc' },
 			{ 'discord', L["Discord"], 'https://repoocreforged.dev/discord' }
 		}
 		for index, link in ipairs(links) do
@@ -55,7 +55,7 @@ local function GetMainCategory()
 		table.sort(supporters, function(a, b) return E:StripString(a) < E:StripString(b) end)
 		help.args.supporters = ACH:Group(L["Supporters"], nil, 8)
 		help.args.supporters.inline = true
-		help.args.supporters.args.string = ACH:Description('|cff00FF98Repooc Reforged|r |cffA330C9Community|r|n'..table.concat(supporters, '|n'), 1, 'medium')
+		help.args.supporters.args.string = ACH:Description('|cff00FF98Repooc Reforged|r |cffA330C9'..L["Community"]..'|r|n'..table.concat(supporters, '|n'), 1, 'medium')
 	end
 
 	return rrp
@@ -88,7 +88,7 @@ local function optionsTable()
 	--* General Section
 	local General = ACH:Group(L["Tooltip Mover"], nil, 15, nil, function(info) return E.db.tooltiptweaks[info[#info-2]][info[#info-1]][info[#info]] end, function(info, value) E.db.tooltiptweaks[info[#info-2]][info[#info-1]][info[#info]] = value end, PlacementDisabled)
 	TTPlacement.args.general = General
-	General.args.useDefault = ACH:Toggle(L["Use ElvUI Offsets"], L["Use the X and Y offsets configured under ElvUI > Tooltip. Disable to use custom offsets for this location."], 5, nil, nil, nil, nil, nil, PlacementDisabled)
+	General.args.useDefault = ACH:Toggle(L["Use ElvUI Offsets"], L["Use the X and Y offsets configured under ElvUI > Tooltip. Disable this option to set custom offsets for this location. Custom offsets replace ElvUI offsets; they are not added to them."], 5, nil, nil, nil, nil, nil, PlacementDisabled)
 	General.args.spacer = ACH:Spacer(10, 'full')
 	General.args.xOffset = ACH:Range(L["X Offset"], nil, 11, { min = -250, max = 250, step = 1 }, nil, nil, nil, function() return PlacementDisabled() or E.db.tooltiptweaks.ttPlacement.general.useDefault end)
 	General.args.yOffset = ACH:Range(L["Y Offset"], nil, 12, { min = -250, max = 250, step = 1 }, nil, nil, nil, function() return PlacementDisabled() or E.db.tooltiptweaks.ttPlacement.general.useDefault end)
@@ -97,7 +97,7 @@ local function optionsTable()
 	local Bags = ACH:Group(L["Bags"], nil, 16, nil, function(info) return E.db.tooltiptweaks[info[#info-2]][info[#info-1]][info[#info]] end, function(info, value) E.db.tooltiptweaks[info[#info-2]][info[#info-1]][info[#info]] = value end, PlacementDisabled)
 	TTPlacement.args.bags = Bags
 	Bags.args.warning = ACH:Description(format('%s%s|r', '|cffFF3300', L["Bag offsets are inactive when Ignore Bag Frame is enabled or ElvUI Tooltip > Anchor to Bags is disabled."]), 1, 'medium', nil, nil, nil, nil, 'full', function() return PlacementDisabled() or not BagOffsetsDisabled() end)
-	Bags.args.useDefault = ACH:Toggle(L["Use ElvUI Offsets"], L["Use the X and Y offsets configured under ElvUI > Tooltip. Disable to use custom offsets for this location."], 5, nil, nil, nil, nil, nil, BagOffsetsDisabled)
+	Bags.args.useDefault = ACH:Toggle(L["Use ElvUI Offsets"], L["Use the X and Y offsets configured under ElvUI > Tooltip. Disable this option to set custom offsets for this location. Custom offsets replace ElvUI offsets; they are not added to them."], 5, nil, nil, nil, nil, nil, BagOffsetsDisabled)
 	Bags.args.spacer = ACH:Spacer(10, 'full')
 	Bags.args.xOffset = ACH:Range(L["X Offset"], nil, 11, { min = -250, max = 250, step = 1 }, nil, nil, nil, function() return BagOffsetsDisabled() or E.db.tooltiptweaks.ttPlacement.bags.useDefault end)
 	Bags.args.yOffset = ACH:Range(L["Y Offset"], nil, 12, { min = -250, max = 250, step = 1 }, nil, nil, nil, function() return BagOffsetsDisabled() or E.db.tooltiptweaks.ttPlacement.bags.useDefault end)
@@ -106,7 +106,7 @@ local function optionsTable()
 	local RightChatPanel = ACH:Group(L["Right Chat Panel"], nil, 17, nil, function(info) return E.db.tooltiptweaks[info[#info-2]][info[#info-1]][info[#info]] end, function(info, value) E.db.tooltiptweaks[info[#info-2]][info[#info-1]][info[#info]] = value end, PlacementDisabled)
 	TTPlacement.args.rightchatpanel = RightChatPanel
 	RightChatPanel.args.warning = ACH:Description(format('%s%s|r', '|cffFF3300', L["Right chat panel offsets are inactive when the tooltip mover has been moved, Ignore Right Chat Panel is enabled, or ElvUI Tooltip > Anchor to Bags is disabled."]), 1, 'medium', nil, nil, nil, nil, 'full', function() return PlacementDisabled() or not ChatOffsetsDisabled() end)
-	RightChatPanel.args.useDefault = ACH:Toggle(L["Use ElvUI Offsets"], L["Use the X and Y offsets configured under ElvUI > Tooltip. Disable to use custom offsets for this location."], 5, nil, nil, nil, nil, nil, ChatOffsetsDisabled)
+	RightChatPanel.args.useDefault = ACH:Toggle(L["Use ElvUI Offsets"], L["Use the X and Y offsets configured under ElvUI > Tooltip. Disable this option to set custom offsets for this location. Custom offsets replace ElvUI offsets; they are not added to them."], 5, nil, nil, nil, nil, nil, ChatOffsetsDisabled)
 	RightChatPanel.args.spacer = ACH:Spacer(10, 'full')
 	RightChatPanel.args.xOffset = ACH:Range(L["X Offset"], nil, 11, { min = -250, max = 250, step = 1 }, nil, nil, nil, function() return ChatOffsetsDisabled() or E.db.tooltiptweaks.ttPlacement.rightchatpanel.useDefault end)
 	RightChatPanel.args.yOffset = ACH:Range(L["Y Offset"], nil, 12, { min = -250, max = 250, step = 1 }, nil, nil, nil, function() return ChatOffsetsDisabled() or E.db.tooltiptweaks.ttPlacement.rightchatpanel.useDefault end)
@@ -116,7 +116,7 @@ local function optionsTable()
 	ToolTipTweaks.args.healthBar = Health
 	Health.args.enable = ACH:Toggle(L["Enable"], nil, 1)
 	Health.args.spacer = ACH:Spacer(2, 'full')
-	Health.args.spacing = ACH:Range(L["Spacing"], L["Adjust ElvUI's gap between the tooltip and its health bar. Negative values reduce the gap; zero keeps ElvUI spacing; positive values increase it. The gap cannot go below zero. Applies when the health bar position is Top or Bottom."], 5, { min = -(E.Spacing * 3), max = 10, step = 1 }, nil, nil, nil, function() return not TT.Initialized or not E.db.tooltiptweaks.healthBar.enable or TT.db.healthBar.statusPosition == 'DISABLED' end)
+	Health.args.spacing = ACH:Range(L["Spacing"], L["Adjust the gap between the tooltip and its health bar. Negative values reduce the gap; zero keeps ElvUI spacing; positive values increase it. The gap cannot go below zero. Applies when the health bar position is Top or Bottom."], 5, { min = -(E.Spacing * 3), max = 10, step = 1 }, nil, nil, nil, function() return not TT.Initialized or not E.db.tooltiptweaks.healthBar.enable or TT.db.healthBar.statusPosition == 'DISABLED' end)
 
 	--* Help Tab
 	local Help = ACH:Group(L["Help"], nil, 99, nil, nil, nil, false)
@@ -126,7 +126,7 @@ local function optionsTable()
 	Help.args.support = Support
 	Support.inline = true
 	Support.args.wago = ACH:Execute(L["Wago Page"], nil, 1, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, 'https://addons.wago.io/addons/tooltip-tweaks-elvui-plugin') end, nil, nil, 140)
-	Support.args.curse = ACH:Execute(L["Curseforge Page"], nil, 1, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, 'https://www.curseforge.com/wow/addons/tooltip-tweaks-elvui-plugin') end, nil, nil, 140)
+	Support.args.curse = ACH:Execute(L["CurseForge Page"], nil, 1, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, 'https://www.curseforge.com/wow/addons/tooltip-tweaks-elvui-plugin') end, nil, nil, 140)
 	Support.args.git = ACH:Execute(L["Ticket Tracker"], nil, 2, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, 'https://github.com/Repooc/ElvUI_ToolTipTweaks/issues') end, nil, nil, 140)
 	Support.args.discord = ACH:Execute(L["Discord"], nil, 3, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, 'https://repoocreforged.dev/discord') end, nil, nil, 140)
 

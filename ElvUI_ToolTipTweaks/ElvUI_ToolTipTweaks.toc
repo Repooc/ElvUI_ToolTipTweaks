@@ -9,6 +9,7 @@
 ## X-Curse-Project-ID: 1019254
 ## X-Wago-ID: x61z4pK1
 
+Locales\Load_Locales.xml
 Profile.lua
 Init.lua
 Core.lua
