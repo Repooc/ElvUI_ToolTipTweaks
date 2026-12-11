@@ -13,7 +13,7 @@ ElvUI already provides tooltip offsets and bag anchoring. ToolTip Tweaks gives y
 ### Features
 
 - **Separate location offsets:** Set custom X and Y offsets for the tooltip mover, bags, and right chat panel.
-- **Use ElvUI offsets per location:** Keep ElvUI's configured offsets wherever you prefer. Turn off **Use ElvUI Offsets** to enter custom values for that location.
+- **Custom offsets per location:** Enable **Use Custom Offsets** to enter custom X and Y values for a location. Leave it disabled to keep ElvUI's configured offsets.
 - **Choose which anchors to skip:** Ignore the bag frame or right chat panel while keeping ElvUI's anchor priority and direction.
 - **Health bar spacing:** Reduce or increase the gap between the tooltip and its health bar when the bar is positioned above or below the tooltip.
 - **Optional customization:** Tooltip placement and health bar spacing can be enabled independently.
