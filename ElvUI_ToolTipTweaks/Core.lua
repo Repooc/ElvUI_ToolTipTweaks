@@ -73,8 +73,8 @@ function TTT:GameTooltip_SetDefaultAnchor(tt, parent)
 			end
 		end
 
-		local xOffset = offsets.useDefault and TT.db.xOffset or offsets.xOffset
-		local yOffset = offsets.useDefault and TT.db.yOffset or offsets.yOffset
+		local xOffset = offsets.useCustomOffsets and offsets.xOffset or TT.db.xOffset
+		local yOffset = offsets.useCustomOffsets and offsets.yOffset or TT.db.yOffset
 		tt:ClearAllPoints()
 		tt:Point(point, anchorFrame, relativePoint, xOffset, yOffset)
 	end

@@ -7,7 +7,7 @@ local L = ElvUI[1].Libs.ACL:NewLocale('ElvUI', 'frFR')
 
 L["Addons on CurseForge"] = true
 L["Addons on Wago"] = true
-L["Adjust the gap between the tooltip and its health bar. Negative values reduce the gap; zero keeps ElvUI spacing; positive values increase it. The gap cannot go below zero. Applies when the health bar position is Top or Bottom."] = true
+L["Add space between the tooltip and its health bar. Zero keeps ElvUI spacing; higher values increase the gap. Applies when the health bar position is Top or Bottom."] = true
 L["Bag offsets are inactive when Ignore Bag Frame is enabled or ElvUI Tooltip > Anchor to Bags is disabled."] = true
 L["Community"] = true
 L["CurseForge Page"] = true

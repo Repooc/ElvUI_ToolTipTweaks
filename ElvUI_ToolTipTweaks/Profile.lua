@@ -10,17 +10,17 @@ P.tooltiptweaks = {
 		ignoreRightChatPanel = false,
 		ignoreBagFrame = false,
 		general = {
-			useDefault = true,
+			useCustomOffsets = false,
 			xOffset = 0,
 			yOffset = 0,
 		},
 		bags = {
-			useDefault = true,
+			useCustomOffsets = false,
 			xOffset = 0,
 			yOffset = 18,
 		},
 		rightchatpanel = {
-			useDefault = true,
+			useCustomOffsets = false,
 			xOffset = 0,
 			yOffset = 18,
 		},

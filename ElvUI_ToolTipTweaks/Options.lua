@@ -16,15 +16,6 @@ local function ChatOffsetsDisabled()
 	return PlacementDisabled() or E.db.tooltiptweaks.ttPlacement.ignoreRightChatPanel or TT.db.anchorToBags == 'DISABLED' or E:HasMoverBeenMoved('TooltipMover')
 end
 
--- Keep saved profiles compatible while presenting custom offsets as opt-in.
-local function GetCustomOffsets(info)
-	return not E.db.tooltiptweaks.ttPlacement[info[#info-1]].useDefault
-end
-
-local function SetCustomOffsets(info, value)
-	E.db.tooltiptweaks.ttPlacement[info[#info-1]].useDefault = not value
-end
-
 local function ResetSettings()
 	E.db.tooltiptweaks = E:CopyTable({}, P.tooltiptweaks)
 	E.Libs.AceConfigRegistry:NotifyChange('ElvUI')
@@ -97,35 +88,35 @@ local function optionsTable()
 	--* General Section
 	local General = ACH:Group(L["Tooltip Mover"], nil, 15, nil, function(info) return E.db.tooltiptweaks[info[#info-2]][info[#info-1]][info[#info]] end, function(info, value) E.db.tooltiptweaks[info[#info-2]][info[#info-1]][info[#info]] = value end, PlacementDisabled)
 	TTPlacement.args.general = General
-	General.args.useDefault = ACH:Toggle(L["Use Custom Offsets"], L["Enable custom X and Y offsets for this location. Disable to use the offsets configured under ElvUI > Tooltip. Custom offsets replace ElvUI offsets; they are not added to them."], 5, nil, nil, nil, GetCustomOffsets, SetCustomOffsets, PlacementDisabled)
+	General.args.useCustomOffsets = ACH:Toggle(L["Use Custom Offsets"], L["Enable custom X and Y offsets for this location. Disable to use the offsets configured under ElvUI > Tooltip. Custom offsets replace ElvUI offsets; they are not added to them."], 5, nil, nil, nil, nil, nil, PlacementDisabled)
 	General.args.spacer = ACH:Spacer(10, 'full')
-	General.args.xOffset = ACH:Range(L["X Offset"], nil, 11, { min = -250, max = 250, step = 1 }, nil, nil, nil, function() return PlacementDisabled() or E.db.tooltiptweaks.ttPlacement.general.useDefault end)
-	General.args.yOffset = ACH:Range(L["Y Offset"], nil, 12, { min = -250, max = 250, step = 1 }, nil, nil, nil, function() return PlacementDisabled() or E.db.tooltiptweaks.ttPlacement.general.useDefault end)
+	General.args.xOffset = ACH:Range(L["X Offset"], nil, 11, { min = -250, max = 250, step = 1 }, nil, nil, nil, function() return PlacementDisabled() or not E.db.tooltiptweaks.ttPlacement.general.useCustomOffsets end)
+	General.args.yOffset = ACH:Range(L["Y Offset"], nil, 12, { min = -250, max = 250, step = 1 }, nil, nil, nil, function() return PlacementDisabled() or not E.db.tooltiptweaks.ttPlacement.general.useCustomOffsets end)
 
 	--* Bags Section
 	local Bags = ACH:Group(L["Bags"], nil, 16, nil, function(info) return E.db.tooltiptweaks[info[#info-2]][info[#info-1]][info[#info]] end, function(info, value) E.db.tooltiptweaks[info[#info-2]][info[#info-1]][info[#info]] = value end, PlacementDisabled)
 	TTPlacement.args.bags = Bags
 	Bags.args.warning = ACH:Description(format('%s%s|r', '|cffFF3300', L["Bag offsets are inactive when Ignore Bag Frame is enabled or ElvUI Tooltip > Anchor to Bags is disabled."]), 1, 'medium', nil, nil, nil, nil, 'full', function() return PlacementDisabled() or not BagOffsetsDisabled() end)
-	Bags.args.useDefault = ACH:Toggle(L["Use Custom Offsets"], L["Enable custom X and Y offsets for this location. Disable to use the offsets configured under ElvUI > Tooltip. Custom offsets replace ElvUI offsets; they are not added to them."], 5, nil, nil, nil, GetCustomOffsets, SetCustomOffsets, BagOffsetsDisabled)
+	Bags.args.useCustomOffsets = ACH:Toggle(L["Use Custom Offsets"], L["Enable custom X and Y offsets for this location. Disable to use the offsets configured under ElvUI > Tooltip. Custom offsets replace ElvUI offsets; they are not added to them."], 5, nil, nil, nil, nil, nil, BagOffsetsDisabled)
 	Bags.args.spacer = ACH:Spacer(10, 'full')
-	Bags.args.xOffset = ACH:Range(L["X Offset"], nil, 11, { min = -250, max = 250, step = 1 }, nil, nil, nil, function() return BagOffsetsDisabled() or E.db.tooltiptweaks.ttPlacement.bags.useDefault end)
-	Bags.args.yOffset = ACH:Range(L["Y Offset"], nil, 12, { min = -250, max = 250, step = 1 }, nil, nil, nil, function() return BagOffsetsDisabled() or E.db.tooltiptweaks.ttPlacement.bags.useDefault end)
+	Bags.args.xOffset = ACH:Range(L["X Offset"], nil, 11, { min = -250, max = 250, step = 1 }, nil, nil, nil, function() return BagOffsetsDisabled() or not E.db.tooltiptweaks.ttPlacement.bags.useCustomOffsets end)
+	Bags.args.yOffset = ACH:Range(L["Y Offset"], nil, 12, { min = -250, max = 250, step = 1 }, nil, nil, nil, function() return BagOffsetsDisabled() or not E.db.tooltiptweaks.ttPlacement.bags.useCustomOffsets end)
 
 	--* Right Chat Panel Section
 	local RightChatPanel = ACH:Group(L["Right Chat Panel"], nil, 17, nil, function(info) return E.db.tooltiptweaks[info[#info-2]][info[#info-1]][info[#info]] end, function(info, value) E.db.tooltiptweaks[info[#info-2]][info[#info-1]][info[#info]] = value end, PlacementDisabled)
 	TTPlacement.args.rightchatpanel = RightChatPanel
 	RightChatPanel.args.warning = ACH:Description(format('%s%s|r', '|cffFF3300', L["Right chat panel offsets are inactive when the tooltip mover has been moved, Ignore Right Chat Panel is enabled, or ElvUI Tooltip > Anchor to Bags is disabled."]), 1, 'medium', nil, nil, nil, nil, 'full', function() return PlacementDisabled() or not ChatOffsetsDisabled() end)
-	RightChatPanel.args.useDefault = ACH:Toggle(L["Use Custom Offsets"], L["Enable custom X and Y offsets for this location. Disable to use the offsets configured under ElvUI > Tooltip. Custom offsets replace ElvUI offsets; they are not added to them."], 5, nil, nil, nil, GetCustomOffsets, SetCustomOffsets, ChatOffsetsDisabled)
+	RightChatPanel.args.useCustomOffsets = ACH:Toggle(L["Use Custom Offsets"], L["Enable custom X and Y offsets for this location. Disable to use the offsets configured under ElvUI > Tooltip. Custom offsets replace ElvUI offsets; they are not added to them."], 5, nil, nil, nil, nil, nil, ChatOffsetsDisabled)
 	RightChatPanel.args.spacer = ACH:Spacer(10, 'full')
-	RightChatPanel.args.xOffset = ACH:Range(L["X Offset"], nil, 11, { min = -250, max = 250, step = 1 }, nil, nil, nil, function() return ChatOffsetsDisabled() or E.db.tooltiptweaks.ttPlacement.rightchatpanel.useDefault end)
-	RightChatPanel.args.yOffset = ACH:Range(L["Y Offset"], nil, 12, { min = -250, max = 250, step = 1 }, nil, nil, nil, function() return ChatOffsetsDisabled() or E.db.tooltiptweaks.ttPlacement.rightchatpanel.useDefault end)
+	RightChatPanel.args.xOffset = ACH:Range(L["X Offset"], nil, 11, { min = -250, max = 250, step = 1 }, nil, nil, nil, function() return ChatOffsetsDisabled() or not E.db.tooltiptweaks.ttPlacement.rightchatpanel.useCustomOffsets end)
+	RightChatPanel.args.yOffset = ACH:Range(L["Y Offset"], nil, 12, { min = -250, max = 250, step = 1 }, nil, nil, nil, function() return ChatOffsetsDisabled() or not E.db.tooltiptweaks.ttPlacement.rightchatpanel.useCustomOffsets end)
 
 	--* Health Section
 	local Health = ACH:Group(L["Health"], nil, 2, nil, function(info) return E.db.tooltiptweaks[info[#info-1]][info[#info]] end, function(info, value) E.db.tooltiptweaks[info[#info-1]][info[#info]] = value end, function(info) if not TT.Initialized then return true elseif info[#info] == 'healthBar' then return false elseif info[#info] ~= 'enable' then return not E.db.tooltiptweaks.healthBar.enable end end)
 	ToolTipTweaks.args.healthBar = Health
 	Health.args.enable = ACH:Toggle(L["Enable"], nil, 1)
 	Health.args.spacer = ACH:Spacer(2, 'full')
-	Health.args.spacing = ACH:Range(L["Spacing"], L["Adjust the gap between the tooltip and its health bar. Negative values reduce the gap; zero keeps ElvUI spacing; positive values increase it. The gap cannot go below zero. Applies when the health bar position is Top or Bottom."], 5, { min = -10, max = 10, step = 1 }, nil, nil, nil, function() return not TT.Initialized or not E.db.tooltiptweaks.healthBar.enable or TT.db.healthBar.statusPosition == 'DISABLED' end)
+	Health.args.spacing = ACH:Range(L["Spacing"], L["Add space between the tooltip and its health bar. Zero keeps ElvUI spacing; higher values increase the gap. Applies when the health bar position is Top or Bottom."], 5, { min = 0, max = 10, step = 1 }, nil, nil, nil, function() return not TT.Initialized or not E.db.tooltiptweaks.healthBar.enable or TT.db.healthBar.statusPosition == 'DISABLED' end)
 
 	--* Help Tab
 	local Help = ACH:Group(L["Help"], nil, 99, nil, nil, nil, false)

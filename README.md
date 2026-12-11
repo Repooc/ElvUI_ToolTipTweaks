@@ -15,7 +15,7 @@ ElvUI already provides tooltip offsets and bag anchoring. ToolTip Tweaks gives y
 - **Separate location offsets:** Set custom X and Y offsets for the tooltip mover, bags, and right chat panel.
 - **Custom offsets per location:** Enable **Use Custom Offsets** to enter custom X and Y values for a location. Leave it disabled to keep ElvUI's configured offsets.
 - **Choose which anchors to skip:** Ignore the bag frame or right chat panel while keeping ElvUI's anchor priority and direction.
-- **Health bar spacing:** Reduce or increase the gap between the tooltip and its health bar when the bar is positioned above or below the tooltip.
+- **Health bar spacing:** Add space between the tooltip and its health bar when the bar is positioned above or below the tooltip.
 - **Optional customization:** Tooltip placement and health bar spacing can be enabled independently.
 
 ### Configuration
@@ -30,7 +30,7 @@ Under **Tooltip Placement**, enable customization and choose offsets for **Toolt
 
 Placement follows ElvUI's **Anchor to Bags** setting. Disabling that setting skips both the bag and right chat panel anchors. Moving the tooltip mover skips the right chat panel, while bags can still take priority. Cursor anchoring continues to use ElvUI's cursor settings.
 
-Under **Health**, enable customization and adjust **Spacing**. Negative values reduce ElvUI's health bar gap, zero keeps ElvUI spacing, and positive values increase it. The gap cannot go below zero. The spacing control is inactive when ElvUI's tooltip health bar is disabled.
+Under **Health**, enable customization and adjust **Spacing**. Values range from 0 to 10. Zero keeps ElvUI spacing; higher values increase the gap. The spacing control is inactive when ElvUI's tooltip health bar is disabled.
 
 ### Requirements
 
